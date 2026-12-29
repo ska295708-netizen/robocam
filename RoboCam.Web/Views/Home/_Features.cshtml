@@ -1,0 +1,44 @@
+@model RoboCam.Web.Models.SiteContent
+@{
+    var features = Model.Items("feature").Where(f => f.IsVisible).ToList();
+
+    // The item count is editable in the CMS, so the last grid row can end with empty
+    // cells. Compute tail classes per breakpoint: desktop flows a 3-column grid whose
+    // first card spans two, tablet flows a 2-column grid (first card = full row).
+    var n = features.Count;
+    string tailDesktop = "", tailTablet = "";
+    if (n == 1)
+    {
+        // the lone card must span the full row at both 3-col and 2-col widths
+        tailDesktop = " f-tail-solo";
+    }
+    else if (n >= 2)
+    {
+        var lastRowCells = (n + 1) % 3; // 0 means the row is already full
+        if (lastRowCells == 1) { tailDesktop = " f-tail-full"; }
+        else if (lastRowCells == 2) { tailDesktop = " f-tail-wide"; }
+        if ((n - 1) % 2 == 1) { tailTablet = " f-tail-pair"; }
+    }
+}
+<section id="features" class="section features">
+    <div class="container">
+        <div class="sec-head" data-reveal>
+            <p class="kicker">@Model.S("features_kicker")</p>
+            <h2 data-split>@Model.TitleHtml("features_title", "features_highlight")</h2>
+            <p class="sec-sub" data-split>@Model.S("features_sub")</p>
+        </div>
+
+        <div class="feature-grid">
+            @for (var i = 0; i < features.Count; i++)
+            {
+                var item = features[i];
+                var tail = i == features.Count - 1 ? tailDesktop + tailTablet : "";
+                <article class="feature-card@(i == 0 ? " feature-wide" : "")@tail" data-reveal data-tilt>
+                    <span class="feature-ico">@Html.Partial("_Icon", item.IconKey)</span>
+                    <h3>@item.Title</h3>
+                    <p>@item.Body</p>
+                </article>
+            }
+        </div>
+    </div>
+</section>

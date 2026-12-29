@@ -1,0 +1,63 @@
+@model RoboCam.Web.Models.ProjectItem
+@{
+    ViewBag.Title = Model.Id == 0 ? "پروژه‌ی جدید" : "ویرایش پروژه";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<h1>@(Model.Id == 0 ? "افزودن پروژه" : "ویرایش پروژه: " + Model.Title)</h1>
+
+@using (Html.BeginForm("ProjectEdit", "Admin", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.Hidden("Id", Model.Id)
+
+    <section class="admin-panel">
+        <div class="admin-grid2">
+            <div class="field"><label for="Title">عنوان *</label><input type="text" id="Title" name="Title" value="@Model.Title" required maxlength="150" /></div>
+            <div class="field"><label for="Category">دسته (ساختمانی / عمرانی / صنعتی / انرژی)</label><input type="text" id="Category" name="Category" value="@Model.Category" maxlength="60" /></div>
+        </div>
+        <div class="admin-grid2">
+            <div class="field"><label for="Location">موقعیت</label><input type="text" id="Location" name="Location" value="@Model.Location" maxlength="120" /></div>
+            <div class="field"><label for="Duration">مدت ثبت</label><input type="text" id="Duration" name="Duration" value="@Model.Duration" maxlength="40" placeholder="مثلاً: ۱۴ ماه" /></div>
+        </div>
+        <div class="admin-grid2">
+            <div class="field"><label for="Frames">تعداد فریم</label><input type="number" id="Frames" name="Frames" value="@Model.Frames" min="0" step="100" /></div>
+            <div class="field"><label for="SortOrder">ترتیب نمایش</label><input type="number" id="SortOrder" name="SortOrder" value="@Model.SortOrder" min="0" /></div>
+        </div>
+        <div class="field"><label for="Summary">توضیح کوتاه</label><textarea id="Summary" name="Summary" rows="3" maxlength="400">@Model.Summary</textarea></div>
+    </section>
+
+    <section class="admin-panel">
+        <h2>تصویر پروژه</h2>
+        @if (!string.IsNullOrEmpty(Model.ImagePath))
+        {
+            <div class="admin-photo-current">
+                <img src="@Url.Content(Model.ImagePath)" alt="تصویر فعلی" />
+                <label class="admin-check"><input type="checkbox" name="removePhoto" value="true" /> حذف تصویر فعلی</label>
+            </div>
+        }
+        <div class="field">
+            <label for="photo">آپلود تصویر جدید (jpg / png / webp — حداکثر ۸ مگابایت)</label>
+            <input type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/webp" />
+        </div>
+        <div class="field">
+            <label for="ImageKey">صحنه‌ی گرافیکی پیش‌فرض (وقتی عکسی آپلود نشده باشد)</label>
+            <select id="ImageKey" name="ImageKey">
+                @{
+                    var keys = new[] { "tower", "bridge", "refinery", "solar" };
+                    var names = new[] { "برج مسکونی", "پل", "پالایشگاه", "نیروگاه خورشیدی" };
+                }
+                @for (var i = 0; i < keys.Length; i++)
+                {
+                    <option value="@keys[i]" @(Model.ImageKey == keys[i] ? "selected" : "")>@names[i]</option>
+                }
+            </select>
+        </div>
+    </section>
+
+    <label class="admin-check admin-check-lg"><input type="checkbox" name="IsVisible" value="true" @(Model.IsVisible ? "checked" : "") /> نمایش این پروژه در سایت</label>
+
+    <div class="admin-form-actions">
+        <button class="btn" type="submit">ذخیره‌ی پروژه</button>
+        <a class="btn-ghost" href="@Url.Action("Projects", "Admin")">بازگشت</a>
+    </div>
+}

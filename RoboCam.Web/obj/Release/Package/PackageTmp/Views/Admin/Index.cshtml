@@ -1,0 +1,48 @@
+@{
+    ViewBag.Title = "داشبورد";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+@{
+    int projectCount = 0, leadCount = 0, specGroupCount = 0;
+    bool dbOk = true;
+    try
+    {
+        projectCount = RoboCam.Web.Infrastructure.Database.GetProjects(false).Count;
+        leadCount = RoboCam.Web.Infrastructure.Database.GetLeads().Count;
+        specGroupCount = RoboCam.Web.Infrastructure.Database.GetSpecGroups().Count;
+    }
+    catch (Exception) { dbOk = false; }
+}
+<h1>داشبورد</h1>
+
+@if (!dbOk)
+{
+    <div class="admin-error">دسترسی به دیتابیس ممکن نیست؛ مطمئن شوید بسته‌ی SQLite نصب است.</div>
+}
+
+<div class="admin-cards">
+    <a class="admin-card" href="@Url.Action("Projects", "Admin")">
+        <span class="admin-card-num">@RoboCam.Web.Models.Fa.Num(projectCount)</span>
+        <span>پروژه در گالری</span>
+    </a>
+    <a class="admin-card" href="@Url.Action("Leads", "Admin")">
+        <span class="admin-card-num">@RoboCam.Web.Models.Fa.Num(leadCount)</span>
+        <span>درخواست مشاوره ثبت‌شده</span>
+    </a>
+    <a class="admin-card" href="@Url.Action("Specs", "Admin")">
+        <span class="admin-card-num">@RoboCam.Web.Models.Fa.Num(specGroupCount)</span>
+        <span>گروه مشخصات فنی</span>
+    </a>
+</div>
+
+<div class="admin-panel">
+    <h2>چه چیزی از اینجا قابل ویرایش است؟</h2>
+    <ul class="admin-guide">
+        <li><b>تنظیمات</b> — همه‌ی متن‌های تکی: عنوان و توضیح سئو، برند، هیرو، تیتر و توضیح هر سکشن، اطلاعات تماس و فوتر.</li>
+        <li><b>متن‌ها و لیست‌ها</b> — لیست‌های تکرارشونده: قطعات دستگاه، مزیت‌ها، مراحل سکشن سینمایی، امکانات، واژه‌های نوار کاربردها، حالت‌های استفاده و سوالات متداول.</li>
+        <li><b>مشخصات فنی</b> — جدول‌های برچسب/مقدار در گروه‌های چهارگانه.</li>
+        <li><b>پروژه‌ها</b> — نمونه‌کارهای گالری با آپلود <b>عکس واقعی</b> (jpg/png/webp تا ۸ مگابایت)؛ اگر عکس آپلود نشود صحنه‌ی گرافیکی پیش‌فرض نمایش داده می‌شود.</li>
+        <li><b>درخواست‌ها</b> — فرم‌های ثبت‌شده به‌همراه خروجی CSV.</li>
+    </ul>
+    <p class="form-note">پس از هر تغییر، صفحه‌ی اصلی را با Ctrl+F5 بازخوانی کنید تا نسخه‌ی تازه را ببینید.</p>
+</div>

@@ -1,0 +1,54 @@
+@model System.Collections.Generic.List<RoboCam.Web.Models.ProjectItem>
+@{
+    ViewBag.Title = "پروژه‌ها";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<h1>پروژه‌های گالری</h1>
+<p class="admin-hint">برای هر پروژه می‌توانید عکس واقعی آپلود کنید؛ در نبودِ عکس، صحنه‌ی گرافیکی انتخابی نمایش داده می‌شود.</p>
+
+<a class="btn" href="@Url.Action("ProjectEdit", "Admin", new { id = 0 })">+ پروژه‌ی جدید</a>
+
+<table class="admin-table">
+    <thead>
+        <tr>
+            <th>پیش‌نمایش</th>
+            <th>عنوان</th>
+            <th>دسته</th>
+            <th>موقعیت</th>
+            <th>ترتیب</th>
+            <th>نمایش</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>
+                    @if (!string.IsNullOrEmpty(p.ImagePath))
+                    {
+                        <img class="admin-thumb" src="@Url.Content(p.ImagePath)" alt="" />
+                    }
+                    else
+                    {
+                        <span class="admin-thumb admin-thumb-svg" title="صحنه‌ی گرافیکی: @p.ImageKey"></span>
+                    }
+                </td>
+                <td>@p.Title</td>
+                <td>@p.Category</td>
+                <td>@p.Location</td>
+                <td>@p.SortOrder</td>
+                <td>@(p.IsVisible ? "نمایش" : "پنهان")</td>
+                <td class="admin-actions">
+                    <a class="btn btn-sm" href="@Url.Action("ProjectEdit", "Admin", new { id = p.Id })">ویرایش</a>
+                    @using (Html.BeginForm("ProjectDelete", "Admin", FormMethod.Post, new { @class = "admin-inline-del" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.Hidden("id", p.Id)
+                        <button class="btn-danger" type="submit">حذف</button>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,102 @@
+@model System.Collections.Generic.Dictionary<string, System.Collections.Generic.List<RoboCam.Web.Models.ContentItem>>
+@{
+    ViewBag.Title = "متن‌ها و لیست‌ها";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    var sections = new System.Collections.Generic.List<System.Tuple<string, string, bool>>
+    {
+        System.Tuple.Create("about-component", "قطعات دستگاه (لیست معرفی)", true),
+        System.Tuple.Create("about-why", "مزیت‌های سه‌گانه", false),
+        System.Tuple.Create("showreel-step", "مراحل سکشن سینمایی (فقط ۴ مرحله‌ی اول اجرا می‌شوند)", false),
+        System.Tuple.Create("feature", "امکانات", true),
+        System.Tuple.Create("app-keyword", "واژه‌های نوار کاربردها", false),
+        System.Tuple.Create("usecase", "حالت‌های استفاده", true),
+        System.Tuple.Create("faq", "سوالات متداول", false)
+    };
+}
+<h1>متن‌ها و لیست‌ها</h1>
+<p class="admin-hint">هر لیست تکرارشونده‌ی سایت اینجا قابل افزودن، ویرایش، ترتیب‌دهی، پنهان‌کردن و حذف است.</p>
+
+@foreach (var sec in sections)
+{
+    System.Collections.Generic.List<RoboCam.Web.Models.ContentItem> items;
+    Model.TryGetValue(sec.Item1, out items);
+    items = items ?? new System.Collections.Generic.List<RoboCam.Web.Models.ContentItem>();
+
+    <section class="admin-panel">
+        <h2>@sec.Item2</h2>
+
+        @foreach (var item in items)
+        {
+            using (Html.BeginForm("SaveItem", "Admin", FormMethod.Post, new { @class = "admin-item-form" }))
+            {
+                @Html.AntiForgeryToken()
+                @Html.Hidden("id", item.Id)
+                <div class="admin-item-grid">
+                    <div class="field"><label>عنوان</label><input type="text" name="title" value="@item.Title" maxlength="200" /></div>
+                    <div class="field admin-sort"><label>ترتیب</label><input type="number" name="sortOrder" value="@item.SortOrder" min="0" /></div>
+                    <label class="admin-check"><input type="checkbox" name="isVisible" value="true" @(item.IsVisible ? "checked" : "") /> نمایش</label>
+                    <button class="btn btn-sm" type="submit">ذخیره</button>
+                </div>
+                if (!string.IsNullOrEmpty(sec.Item1) && sec.Item1 != "app-keyword")
+                {
+                    <div class="field"><label>توضیح</label><textarea name="body" rows="2">@item.Body</textarea></div>
+                }
+            }
+            using (Html.BeginForm("DeleteItem", "Admin", FormMethod.Post, new { @class = "admin-inline-del" }))
+            {
+                @Html.AntiForgeryToken()
+                @Html.Hidden("id", item.Id)
+                <button class="btn-danger" type="submit">حذف این مورد</button>
+            }
+        }
+
+        @if (items.Count == 0)
+        {
+            <p class="admin-hint">موردی ثبت نشده است — از فرم زیر اضافه کنید.</p>
+        }
+
+        <details class="admin-add">
+            <summary>+ افزودن مورد جدید</summary>
+            @using (Html.BeginForm("AddItem", "Admin", FormMethod.Post, new { @class = "admin-item-form" }))
+            {
+                @Html.AntiForgeryToken()
+                @Html.Hidden("section", sec.Item1)
+                <div class="admin-item-grid">
+                    <div class="field"><label>عنوان</label><input type="text" name="title" maxlength="200" required /></div>
+                    @if (sec.Item3)
+                    {
+                        <div class="field"><label>آیکون</label>
+                            <select name="icon">
+                                <option value="">— انتخاب کنید —</option>
+                                <option value="mast">دکل</option>
+                                <option value="camera">دوربین</option>
+                                <option value="case">محفظه</option>
+                                <option value="battery">باتری</option>
+                                <option value="cloud">ارتباط ابری</option>
+                                <option value="timer">زمان‌بند</option>
+                                <option value="shield">محافظ</option>
+                                <option value="monitor">پایش</option>
+                                <option value="sun">خورشید</option>
+                                <option value="rotate">چرخش</option>
+                                <option value="database">آرشیو</option>
+                                <option value="film">فیلم</option>
+                                <option value="report">گزارش</option>
+                                <option value="insurance">بیمه</option>
+                                <option value="brand">برند</option>
+                            </select>
+                        </div>
+                    }
+                    else
+                    {
+                        <input type="hidden" name="icon" value="" />
+                    }
+                </div>
+                if (sec.Item1 != "app-keyword")
+                {
+                    <div class="field"><label>توضیح</label><textarea name="body" rows="2"></textarea></div>
+                }
+                <button class="btn btn-sm" type="submit">افزودن</button>
+            }
+        </details>
+    </section>
+}

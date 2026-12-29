@@ -1,0 +1,15 @@
+@model RoboCam.Web.Models.SiteContent
+@{
+    ViewBag.Title = Model.S("seo_title");
+    ViewBag.Description = Model.S("seo_description");
+}
+
+@Html.Partial("_Hero", Model)
+@Html.Partial("_About", Model)
+@Html.Partial("_Showreel", Model)
+@Html.Partial("_Features", Model)
+@Html.Partial("_Gallery", Model)
+@Html.Partial("_Specs", Model)
+@Html.Partial("_Applications", Model)
+@Html.Partial("_Faq", Model)
+@Html.Partial("_Contact", Model)

@@ -1,0 +1,44 @@
+@{
+    var toast = TempData["toast"] as string;
+}
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>مدیریت روبکم — @(ViewBag.Title)</title>
+    <link rel="icon" type="image/svg+xml" href="@Url.Content("~/Content/img/favicon.svg")" />
+    <link rel="stylesheet" href="@Url.Content("~/Content/site.css?v=6")" />
+</head>
+<body class="admin-body">
+    <header class="admin-topbar">
+        <div class="container admin-topbar-inner">
+            <a class="brand" href="@Url.Action("Index", "Admin")">
+                <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+                    <circle cx="32" cy="32" r="17" fill="none" stroke="currentColor" stroke-width="4" />
+                    <path d="M32 15 L44 27 M45 37 L29 45 M19 40 L25 22" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+                </svg>
+                <span class="brand-name">پنل مدیریت</span>
+            </a>
+            <nav class="admin-nav" aria-label="فهرست مدیریت">
+                <a href="@Url.Action("Index", "Admin")">داشبورد</a>
+                <a href="@Url.Action("Settings", "Admin")">تنظیمات</a>
+                <a href="@Url.Action("Content", "Admin")">متن‌ها و لیست‌ها</a>
+                <a href="@Url.Action("Specs", "Admin")">مشخصات فنی</a>
+                <a href="@Url.Action("Projects", "Admin")">پروژه‌ها</a>
+                <a href="@Url.Action("Leads", "Admin")">درخواست‌ها</a>
+            </nav>
+            <a class="btn-ghost btn-sm-ghost" href="@Url.Action("Logout", "Admin")">خروج</a>
+        </div>
+    </header>
+
+    <main class="admin-main container">
+        @if (!string.IsNullOrEmpty(toast))
+        {
+            <div class="admin-toast" role="status">@toast</div>
+        }
+        @RenderBody()
+    </main>
+</body>
+</html>

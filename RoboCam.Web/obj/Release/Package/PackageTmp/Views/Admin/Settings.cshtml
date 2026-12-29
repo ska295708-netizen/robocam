@@ -1,0 +1,149 @@
+@model System.Collections.Generic.Dictionary<string, string>
+@{
+    ViewBag.Title = "تنظیمات";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    Func<string, string> V = k => Model.ContainsKey(k) ? Model[k] : "";
+    // Returns MvcHtmlString so Razor renders the element instead of escaping it;
+    // the field value itself is still HtmlEncoded below.
+    Func<string, int, string, System.Web.Mvc.MvcHtmlString> Field = (k, rows, label) => rows > 1
+        ? new System.Web.Mvc.MvcHtmlString("<textarea id=\"s_" + k + "\" name=\"s_" + k + "\" rows=\"" + rows + "\">" + HttpUtility.HtmlEncode(V(k)) + "</textarea>")
+        : new System.Web.Mvc.MvcHtmlString("<input type=\"text\" id=\"s_" + k + "\" name=\"s_" + k + "\" value=\"" + HttpUtility.HtmlEncode(V(k)) + "\" />");
+}
+<h1>تنظیمات متن‌های سایت</h1>
+<p class="admin-hint">عبارت «هایلایت» بخشی از عنوان است که با رنگ برند نمایش داده می‌شود؛ باید دقیقاً داخل عنوان تایپ شود.</p>
+
+@using (Html.BeginForm("Settings", "Admin", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    <section class="admin-panel">
+        <h2>سئو و برند</h2>
+        <div class="field"><label for="s_seo_title">عنوان صفحه (تگ title)</label>@Field("seo_title", 1, "")</div>
+        <div class="field"><label for="s_seo_description">توضیح متا</label>@Field("seo_description", 2, "")</div>
+        <div class="admin-grid2">
+            <div class="field"><label for="s_brand_name">نام برند (فارسی)</label>@Field("brand_name", 1, "")</div>
+            <div class="field"><label for="s_brand_latin">نام برند (لاتین)</label>@Field("brand_latin", 1, "")</div>
+        </div>
+        <div class="field"><label for="s_nav_cta">متن دکمه‌ی هدر</label>@Field("nav_cta", 1, "")</div>
+    </section>
+
+    <section class="admin-panel">
+        <h2>هیرو (بالای صفحه)</h2>
+        <div class="field"><label for="s_hero_kicker">برچسب بالای عنوان</label>@Field("hero_kicker", 1, "")</div>
+        <div class="admin-grid2">
+            <div class="field"><label for="s_hero_title">عنوان اصلی</label>@Field("hero_title", 1, "")</div>
+            <div class="field"><label for="s_hero_highlight">بخش هایلایت</label>@Field("hero_highlight", 1, "")</div>
+        </div>
+        <div class="field"><label for="s_hero_lead">متن معرفی</label>@Field("hero_lead", 3, "")</div>
+        <div class="admin-grid2">
+            <div class="field"><label for="s_hero_cta1">دکمه‌ی اول</label>@Field("hero_cta1", 1, "")</div>
+            <div class="field"><label for="s_hero_cta2">دکمه‌ی دوم</label>@Field("hero_cta2", 1, "")</div>
+        </div>
+        <div class="admin-grid2">
+            <div class="field"><label for="s_hero_chip1">ویژگی ۱</label>@Field("hero_chip1", 1, "")</div>
+            <div class="field"><label for="s_hero_chip2">ویژگی ۲</label>@Field("hero_chip2", 1, "")</div>
+        </div>
+        <div class="field"><label for="s_hero_chip3">ویژگی ۳</label>@Field("hero_chip3", 1, "")</div>
+    </section>
+
+    <section class="admin-panel">
+        <h2>معرفی دستگاه</h2>
+        <div class="field"><label for="s_about_kicker">برچسب</label>@Field("about_kicker", 1, "")</div>
+        <div class="admin-grid2">
+            <div class="field"><label for="s_about_title">عنوان</label>@Field("about_title", 1, "")</div>
+            <div class="field"><label for="s_about_highlight">بخش هایلایت</label>@Field("about_highlight", 1, "")</div>
+        </div>
+        <div class="field"><label for="s_about_sub">توضیح زیر عنوان</label>@Field("about_sub", 2, "")</div>
+        <div class="field"><label for="s_about_h3">تیتر ستون متن</label>@Field("about_h3", 1, "")</div>
+        <div class="field"><label for="s_about_p1">پاراگراف اول</label>@Field("about_p1", 4, "")</div>
+        <div class="field"><label for="s_about_p2">پاراگراف دوم</label>@Field("about_p2", 4, "")</div>
+        <div class="field"><label for="s_about_link">متن لینک</label>@Field("about_link", 1, "")</div>
+    </section>
+
+    <section class="admin-panel">
+        <h2>امکانات</h2>
+        <div class="admin-grid2">
+            <div class="field"><label for="s_features_kicker">برچسب</label>@Field("features_kicker", 1, "")</div>
+            <div class="field"><label for="s_features_title">عنوان</label>@Field("features_title", 1, "")</div>
+        </div>
+        <div class="admin-grid2">
+            <div class="field"><label for="s_features_highlight">بخش هایلایت</label>@Field("features_highlight", 1, "")</div>
+            <div class="field"><label for="s_features_sub">توضیح</label>@Field("features_sub", 2, "")</div>
+        </div>
+    </section>
+
+    <section class="admin-panel">
+        <h2>نمونه‌کارها</h2>
+        <div class="admin-grid2">
+            <div class="field"><label for="s_gallery_kicker">برچسب</label>@Field("gallery_kicker", 1, "")</div>
+            <div class="field"><label for="s_gallery_title">عنوان</label>@Field("gallery_title", 1, "")</div>
+        </div>
+        <div class="admin-grid2">
+            <div class="field"><label for="s_gallery_highlight">بخش هایلایت</label>@Field("gallery_highlight", 1, "")</div>
+            <div class="field"><label for="s_gallery_sub">توضیح</label>@Field("gallery_sub", 2, "")</div>
+        </div>
+        <div class="field"><label for="s_gallery_hint">راهنمای اسکرول نوار فیلم</label>@Field("gallery_hint", 1, "")</div>
+    </section>
+
+    <section class="admin-panel">
+        <h2>مشخصات فنی</h2>
+        <div class="admin-grid2">
+            <div class="field"><label for="s_specs_kicker">برچسب</label>@Field("specs_kicker", 1, "")</div>
+            <div class="field"><label for="s_specs_title">عنوان</label>@Field("specs_title", 1, "")</div>
+        </div>
+        <div class="admin-grid2">
+            <div class="field"><label for="s_specs_highlight">بخش هایلایت</label>@Field("specs_highlight", 1, "")</div>
+            <div class="field"><label for="s_specs_sub">توضیح</label>@Field("specs_sub", 2, "")</div>
+        </div>
+    </section>
+
+    <section class="admin-panel">
+        <h2>کاربردها</h2>
+        <div class="admin-grid2">
+            <div class="field"><label for="s_apps_kicker">برچسب</label>@Field("apps_kicker", 1, "")</div>
+            <div class="field"><label for="s_apps_title">عنوان</label>@Field("apps_title", 1, "")</div>
+        </div>
+        <div class="field"><label for="s_apps_highlight">بخش هایلایت</label>@Field("apps_highlight", 1, "")</div>
+    </section>
+
+    <section class="admin-panel">
+        <h2>سوالات متداول</h2>
+        <div class="admin-grid2">
+            <div class="field"><label for="s_faq_kicker">برچسب</label>@Field("faq_kicker", 1, "")</div>
+            <div class="field"><label for="s_faq_title">عنوان</label>@Field("faq_title", 1, "")</div>
+        </div>
+        <div class="field"><label for="s_faq_highlight">بخش هایلایت</label>@Field("faq_highlight", 1, "")</div>
+    </section>
+
+    <section class="admin-panel">
+        <h2>تماس</h2>
+        <div class="admin-grid2">
+            <div class="field"><label for="s_contact_kicker">برچسب</label>@Field("contact_kicker", 1, "")</div>
+            <div class="field"><label for="s_contact_title">عنوان</label>@Field("contact_title", 1, "")</div>
+        </div>
+        <div class="admin-grid2">
+            <div class="field"><label for="s_contact_highlight">بخش هایلایت</label>@Field("contact_highlight", 1, "")</div>
+            <div class="field"><label for="s_contact_lead">متن معرفی</label>@Field("contact_lead", 2, "")</div>
+        </div>
+        <div class="admin-grid2">
+            <div class="field"><label for="s_contact_phone1">تلفن ۱</label>@Field("contact_phone1", 1, "")</div>
+            <div class="field"><label for="s_contact_phone2">تلفن ۲</label>@Field("contact_phone2", 1, "")</div>
+        </div>
+        <div class="admin-grid2">
+            <div class="field"><label for="s_contact_email">ایمیل</label>@Field("contact_email", 1, "")</div>
+            <div class="field"><label for="s_contact_hours">ساعات پاسخگویی</label>@Field("contact_hours", 1, "")</div>
+        </div>
+        <div class="field"><label for="s_contact_address">آدرس</label>@Field("contact_address", 1, "")</div>
+    </section>
+
+    <section class="admin-panel">
+        <h2>فوتر</h2>
+        <div class="field"><label for="s_footer_about">متن معرفی فوتر</label>@Field("footer_about", 2, "")</div>
+        <div class="admin-grid2">
+            <div class="field"><label for="s_footer_copy">متن کپی‌رایت</label>@Field("footer_copy", 1, "")</div>
+            <div class="field"><label for="s_footer_domain">دامنه</label>@Field("footer_domain", 1, "")</div>
+        </div>
+    </section>
+
+    <button class="btn" type="submit">ذخیره‌ی همه‌ی تنظیمات</button>
+}

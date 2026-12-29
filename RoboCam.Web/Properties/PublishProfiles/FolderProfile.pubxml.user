@@ -1,0 +1,158 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- https://go.microsoft.com/fwlink/?LinkID=208121. -->
+<Project>
+  <PropertyGroup>
+    <_PublishTargetUrl>E:\project\web\core\10\robocam\RoboCam.Web\bin\app.publish\</_PublishTargetUrl>
+    <History>True|2026-12-20T08:23:38.2674142Z||;True|2026-12-20T11:53:09.8253078+03:30||;True|2026-12-14T14:51:49.6060018+03:30||;True|2026-11-17T00:29:08.5910757+03:30||;True|2026-11-16T16:35:34.5649993+03:30||;True|2026-11-16T16:34:50.1933392+03:30||;</History>
+    <LastFailureDetails />
+  </PropertyGroup>
+  <ItemGroup>
+    <File Include="App_Data/readme.txt">
+      <publishTime>11/11/2026 13:47:52</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Web.Infrastructure.dll">
+      <publishTime>04/11/2022 23:39:46</publishTime>
+    </File>
+    <File Include="bin/Newtonsoft.Json.dll">
+      <publishTime>03/08/2023 10:39:56</publishTime>
+    </File>
+    <File Include="bin/RoboCam.Web.dll">
+      <publishTime>12/20/2026 11:53:09</publishTime>
+    </File>
+    <File Include="bin/RoboCam.Web.pdb">
+      <publishTime>12/20/2026 11:53:09</publishTime>
+    </File>
+    <File Include="bin/System.Data.SQLite.dll">
+      <publishTime>06/10/2023 20:56:42</publishTime>
+    </File>
+    <File Include="bin/System.Web.Mvc.dll">
+      <publishTime>05/28/2022 04:12:20</publishTime>
+    </File>
+    <File Include="bin/System.Web.Razor.dll">
+      <publishTime>05/28/2022 04:12:06</publishTime>
+    </File>
+    <File Include="bin/System.Web.WebPages.Deployment.dll">
+      <publishTime>05/28/2022 04:12:46</publishTime>
+    </File>
+    <File Include="bin/System.Web.WebPages.dll">
+      <publishTime>05/28/2022 04:12:16</publishTime>
+    </File>
+    <File Include="bin/System.Web.WebPages.Razor.dll">
+      <publishTime>05/28/2022 04:12:50</publishTime>
+    </File>
+    <File Include="Content/fonts/Vazirmatn-Black.woff2">
+      <publishTime>11/11/2026 13:32:27</publishTime>
+    </File>
+    <File Include="Content/fonts/Vazirmatn-Bold.woff2">
+      <publishTime>11/11/2026 13:32:26</publishTime>
+    </File>
+    <File Include="Content/fonts/Vazirmatn-Medium.woff2">
+      <publishTime>11/11/2026 13:32:25</publishTime>
+    </File>
+    <File Include="Content/fonts/Vazirmatn-Regular.woff2">
+      <publishTime>11/11/2026 13:32:22</publishTime>
+    </File>
+    <File Include="Content/img/favicon.svg">
+      <publishTime>11/11/2026 13:51:31</publishTime>
+    </File>
+    <File Include="Content/site.css">
+      <publishTime>11/17/2026 00:10:07</publishTime>
+    </File>
+    <File Include="Content/uploads/readme.txt">
+      <publishTime>11/11/2026 20:32:21</publishTime>
+    </File>
+    <File Include="Global.asax">
+      <publishTime>11/11/2026 13:47:52</publishTime>
+    </File>
+    <File Include="packages.config">
+      <publishTime>11/11/2026 13:47:05</publishTime>
+    </File>
+    <File Include="robots.txt">
+      <publishTime>11/11/2026 13:47:05</publishTime>
+    </File>
+    <File Include="Scripts/app.js">
+      <publishTime>11/11/2026 20:34:39</publishTime>
+    </File>
+    <File Include="Views/Admin/Content.cshtml">
+      <publishTime>11/14/2026 11:53:06</publishTime>
+    </File>
+    <File Include="Views/Admin/Index.cshtml">
+      <publishTime>11/11/2026 20:25:10</publishTime>
+    </File>
+    <File Include="Views/Admin/Leads.cshtml">
+      <publishTime>11/11/2026 20:30:01</publishTime>
+    </File>
+    <File Include="Views/Admin/Login.cshtml">
+      <publishTime>11/12/2026 11:51:00</publishTime>
+    </File>
+    <File Include="Views/Admin/ProjectEdit.cshtml">
+      <publishTime>11/11/2026 20:30:01</publishTime>
+    </File>
+    <File Include="Views/Admin/Projects.cshtml">
+      <publishTime>11/11/2026 20:30:01</publishTime>
+    </File>
+    <File Include="Views/Admin/Settings.cshtml">
+      <publishTime>11/15/2026 00:33:16</publishTime>
+    </File>
+    <File Include="Views/Admin/Specs.cshtml">
+      <publishTime>11/11/2026 20:30:01</publishTime>
+    </File>
+    <File Include="Views/Home/Index.cshtml">
+      <publishTime>11/11/2026 20:15:48</publishTime>
+    </File>
+    <File Include="Views/Home/_About.cshtml">
+      <publishTime>11/11/2026 20:18:56</publishTime>
+    </File>
+    <File Include="Views/Home/_Applications.cshtml">
+      <publishTime>11/11/2026 20:23:30</publishTime>
+    </File>
+    <File Include="Views/Home/_Contact.cshtml">
+      <publishTime>11/11/2026 20:23:30</publishTime>
+    </File>
+    <File Include="Views/Home/_Faq.cshtml">
+      <publishTime>11/11/2026 20:23:30</publishTime>
+    </File>
+    <File Include="Views/Home/_Features.cshtml">
+      <publishTime>11/17/2026 00:08:04</publishTime>
+    </File>
+    <File Include="Views/Home/_Gallery.cshtml">
+      <publishTime>11/11/2026 20:22:25</publishTime>
+    </File>
+    <File Include="Views/Home/_Hero.cshtml">
+      <publishTime>11/12/2026 11:50:05</publishTime>
+    </File>
+    <File Include="Views/Home/_Showreel.cshtml">
+      <publishTime>11/11/2026 20:22:25</publishTime>
+    </File>
+    <File Include="Views/Home/_Specs.cshtml">
+      <publishTime>11/11/2026 20:23:30</publishTime>
+    </File>
+    <File Include="Views/Shared/_AdminLayout.cshtml">
+      <publishTime>11/12/2026 11:50:59</publishTime>
+    </File>
+    <File Include="Views/Shared/_Device.cshtml">
+      <publishTime>11/11/2026 13:51:30</publishTime>
+    </File>
+    <File Include="Views/Shared/_Icon.cshtml">
+      <publishTime>11/11/2026 20:15:47</publishTime>
+    </File>
+    <File Include="Views/Shared/_Layout.cshtml">
+      <publishTime>11/12/2026 11:50:05</publishTime>
+    </File>
+    <File Include="Views/Web.config">
+      <publishTime>11/11/2026 13:51:30</publishTime>
+    </File>
+    <File Include="Views/_ViewStart.cshtml">
+      <publishTime>11/11/2026 13:51:30</publishTime>
+    </File>
+    <File Include="Web.config">
+      <publishTime>11/16/2026 16:34:49</publishTime>
+    </File>
+    <File Include="Web.Debug.config">
+      <publishTime>11/11/2026 13:47:05</publishTime>
+    </File>
+    <File Include="Web.Release.config">
+      <publishTime>11/11/2026 13:47:05</publishTime>
+    </File>
+  </ItemGroup>
+</Project>

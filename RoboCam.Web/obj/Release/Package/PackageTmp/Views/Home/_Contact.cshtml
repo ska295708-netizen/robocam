@@ -1,0 +1,78 @@
+@model RoboCam.Web.Models.SiteContent
+<section id="contact" class="section contact">
+    <div class="container contact-grid">
+        <div class="contact-info" data-reveal>
+            <p class="kicker">@Model.S("contact_kicker")</p>
+            <h2 data-split>@Model.TitleHtml("contact_title", "contact_highlight")</h2>
+            <p class="contact-lead" data-split>@Model.S("contact_lead")</p>
+
+            <ul class="contact-list">
+                <li>
+                    <span class="contact-ico">@Html.Partial("_Icon", "phone")</span>
+                    <div>
+                        <h3>تلفن</h3>
+                        <p><bdi dir="ltr">@Model.S("contact_phone1")</bdi> — <bdi dir="ltr">@Model.S("contact_phone2")</bdi></p>
+                    </div>
+                </li>
+                <li>
+                    <span class="contact-ico">@Html.Partial("_Icon", "mail")</span>
+                    <div>
+                        <h3>ایمیل</h3>
+                        <p><bdi dir="ltr">@Model.S("contact_email")</bdi></p>
+                    </div>
+                </li>
+                <li>
+                    <span class="contact-ico">@Html.Partial("_Icon", "pin")</span>
+                    <div>
+                        <h3>دفتر مرکزی</h3>
+                        <p>@Model.S("contact_address")</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="contact-ico">@Html.Partial("_Icon", "timer")</span>
+                    <div>
+                        <h3>ساعات پاسخگویی</h3>
+                        <p>@Model.S("contact_hours")</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <form id="quote-form" class="quote-form" method="post" action="@Url.Action("RequestQuote", "Home")" data-reveal novalidate>
+            @Html.AntiForgeryToken()
+            <div class="form-grid">
+                <div class="field">
+                    <label for="FullName">نام و نام خانوادگی <i aria-hidden="true">*</i></label>
+                    <input type="text" id="FullName" name="FullName" required autocomplete="name" maxlength="120" dir="auto" />
+                    <span class="field-error" role="alert" id="err-FullName"></span>
+                </div>
+                <div class="field">
+                    <label for="Phone">شماره تماس <i aria-hidden="true">*</i></label>
+                    <input type="tel" id="Phone" name="Phone" required inputmode="tel" autocomplete="tel" maxlength="11" dir="ltr" pattern="[0-9۰-۹]{11}" placeholder="۰۹۱۲۳۴۵۶۷۸۹" />
+                    <span class="field-error" role="alert" id="err-Phone"></span>
+                </div>
+                <div class="field">
+                    <label for="Company">نام مجموعه (اختیاری)</label>
+                    <input type="text" id="Company" name="Company" maxlength="120" dir="auto" autocomplete="organization" />
+                </div>
+                <div class="field">
+                    <label for="ProjectType">نوع پروژه</label>
+                    <select id="ProjectType" name="ProjectType">
+                        <option value="ساختمانی">ساختمانی</option>
+                        <option value="عمرانی">عمرانی (پل، تونل، راه)</option>
+                        <option value="صنعتی">صنعتی</option>
+                        <option value="انرژی">انرژی</option>
+                        <option value="سایر">سایر</option>
+                    </select>
+                </div>
+                <div class="field field-wide">
+                    <label for="Message">توضیح کوتاه درباره‌ی پروژه (اختیاری)</label>
+                    <textarea id="Message" name="Message" rows="4" maxlength="2000" dir="auto" placeholder="مثلاً: برج ۱۲ طبقه در تهرانپارس؛ می‌خواهیم از فروردین ثبت را شروع کنیم."></textarea>
+                </div>
+            </div>
+            <p class="form-status" id="quote-status" role="status" aria-live="polite"></p>
+            <button class="btn btn-block" type="submit" id="quote-submit">ارسال درخواست مشاوره</button>
+            <p class="form-note">پاسخ‌گویی در کمتر از یک روز کاری.</p>
+        </form>
+    </div>
+</section>

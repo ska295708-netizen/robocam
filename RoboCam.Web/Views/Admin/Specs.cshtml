@@ -1,0 +1,44 @@
+@using System
+@using System.Linq
+@model System.Collections.Generic.List<RoboCam.Web.Models.ContentItem>
+@{
+    ViewBag.Title = "مشخصات فنی";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    var groups = (System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<string, System.Collections.Generic.List<RoboCam.Web.Models.ContentItem>>>)ViewBag.Groups;
+    var groupIndex = 0;
+}
+<h1>مشخصات فنی</h1>
+<p class="admin-hint">هر سطر در قالب «برچسب | مقدار» در یک خط جداگانه نوشته می‌شود. عنوان گروه را هم می‌توانید تغییر دهید.</p>
+
+@foreach (var group in groups)
+{
+    groupIndex++;
+    var rowsText = string.Join(Environment.NewLine, group.Value.Select(r => r.Title + " | " + r.Body));
+    <section class="admin-panel">
+        @using (Html.BeginForm("SaveSpec", "Admin", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            @Html.Hidden("index", groupIndex)
+            @Html.Hidden("oldTitle", group.Key)
+            <div class="admin-grid2">
+                <div class="field"><label>عنوان گروه (کنونی: @group.Key)</label><input type="text" name="newTitle" placeholder="بدون تغییر بگذارید" /></div>
+                <div class="field admin-sort"><label>تعداد سطرها</label><input type="text" value="@group.Value.Count" readonly disabled /></div>
+            </div>
+            <div class="field"><label>سطرها</label><textarea name="rows" rows="@Math.Max(6, group.Value.Count + 1)">@rowsText</textarea></div>
+            <button class="btn btn-sm" type="submit">ذخیره‌ی گروه</button>
+        }
+    </section>
+}
+
+<section class="admin-panel">
+    <h2>گروه جدید</h2>
+    @using (Html.BeginForm("SaveSpec", "Admin", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.Hidden("index", 0)
+        @Html.Hidden("oldTitle", "")
+        <div class="field"><label>عنوان گروه جدید</label><input type="text" name="newTitle" required /></div>
+        <div class="field"><label>سطرها (برچسب | مقدار)</label><textarea name="rows" rows="6" required></textarea></div>
+        <button class="btn btn-sm" type="submit">افزودن گروه</button>
+    }
+</section>

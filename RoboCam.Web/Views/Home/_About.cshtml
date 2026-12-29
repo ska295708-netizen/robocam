@@ -1,0 +1,53 @@
+@model RoboCam.Web.Models.SiteContent
+@{
+    var components = Model.Items("about-component");
+    var whys = Model.Items("about-why");
+}
+<section id="about" class="section about">
+    <div class="container">
+        <div class="sec-head" data-reveal>
+            <p class="kicker">@Model.S("about_kicker")</p>
+            <h2 data-split>@Model.TitleHtml("about_title", "about_highlight")</h2>
+            <p class="sec-sub" data-split>@Model.S("about_sub")</p>
+        </div>
+
+        <div class="about-grid">
+            <div class="about-copy" data-reveal>
+                <h3>@Model.S("about_h3")</h3>
+                <p>@Model.S("about_p1")</p>
+                <p>@Model.S("about_p2")</p>
+                <a class="text-link" href="#specs">
+                    @Model.S("about_link")
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m0 0l6-6m-6 6l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </a>
+            </div>
+
+            <ul class="component-list">
+                @foreach (var item in components)
+                {
+                    if (!item.IsVisible) { continue; }
+                    <li data-reveal>
+                        <span class="comp-ico">@Html.Partial("_Icon", item.IconKey)</span>
+                        <div>
+                            <h4>@item.Title</h4>
+                            <p>@item.Body</p>
+                        </div>
+                    </li>
+                }
+            </ul>
+        </div>
+
+        <div class="why-grid">
+            @for (var i = 0; i < whys.Count; i++)
+            {
+                var item = whys[i];
+                if (!item.IsVisible) { continue; }
+                <article class="why-card" data-reveal data-tilt>
+                    <span class="why-num" aria-hidden="true">@RoboCam.Web.Models.Fa.Num(i + 1).Replace("٬", "")</span>
+                    <h3>@item.Title</h3>
+                    <p>@item.Body</p>
+                </article>
+            }
+        </div>
+    </div>
+</section>

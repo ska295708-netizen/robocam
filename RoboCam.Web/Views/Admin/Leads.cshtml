@@ -1,0 +1,51 @@
+@model System.Collections.Generic.List<RoboCam.Web.Models.LeadItem>
+@{
+    ViewBag.Title = "درخواست‌ها";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<h1>درخواست‌های مشاوره</h1>
+<p>
+    <a class="btn btn-sm" href="@Url.Action("LeadsCsv", "Admin")">خروجی CSV</a>
+</p>
+
+@if (Model.Count == 0)
+{
+    <p class="admin-hint">هنوز درخواستی ثبت نشده است.</p>
+}
+
+<table class="admin-table">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>نام</th>
+            <th>تلفن</th>
+            <th>مجموعه</th>
+            <th>نوع پروژه</th>
+            <th>پیام</th>
+            <th>تاریخ</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var l in Model)
+        {
+            <tr>
+                <td>@l.Id</td>
+                <td>@l.FullName</td>
+                <td><bdi dir="ltr">@l.Phone</bdi></td>
+                <td>@l.Company</td>
+                <td>@l.ProjectType</td>
+                <td class="admin-msg" title="@l.Message">@(l.Message != null && l.Message.Length > 60 ? l.Message.Substring(0, 60) + "…" : l.Message)</td>
+                <td dir="ltr">@l.CreatedAt</td>
+                <td>
+                    @using (Html.BeginForm("LeadDelete", "Admin", FormMethod.Post, new { @class = "admin-inline-del" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.Hidden("id", l.Id)
+                        <button class="btn-danger" type="submit">حذف</button>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

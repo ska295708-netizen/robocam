@@ -1,0 +1,35 @@
+@model RoboCam.Web.Models.SiteContent
+@{
+    var keywords = Model.Items("app-keyword").Where(k => k.IsVisible).ToList();
+    var usecases = Model.Items("usecase").Where(u => u.IsVisible).ToList();
+}
+<section id="applications" class="section applications">
+    <div class="container sec-head" data-reveal>
+        <p class="kicker">@Model.S("apps_kicker")</p>
+        <h2 data-split>@Model.TitleHtml("apps_title", "apps_highlight")</h2>
+    </div>
+
+    <div class="apps-marquee" data-reveal>
+        <div class="apps-track" dir="ltr">
+            @foreach (var kw in keywords)
+            {
+                <span>@kw.Title</span><i aria-hidden="true"></i>
+            }
+            @foreach (var kw in keywords)
+            {
+                <span aria-hidden="true">@kw.Title</span><i aria-hidden="true"></i>
+            }
+        </div>
+    </div>
+
+    <div class="container app-grid">
+        @foreach (var u in usecases)
+        {
+            <article class="app-card" data-reveal data-tilt>
+                <span class="app-ico">@Html.Partial("_Icon", u.IconKey)</span>
+                <h3>@u.Title</h3>
+                <p>@u.Body</p>
+            </article>
+        }
+    </div>
+</section>

@@ -1,0 +1,62 @@
+@using System.Linq
+@model RoboCam.Web.Models.SiteContent
+@{
+    var steps = Model.Items("showreel-step").Where(s => s.IsVisible).ToList();
+    var stepCount = Math.Min(steps.Count, 4);
+}
+<section id="how" class="showreel" data-showreel>
+    <div class="showreel-sticky">
+        <div class="showreel-scene">
+            <div class="showreel-bg" aria-hidden="true"></div>
+            <svg class="showreel-grid" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+                <path d="M-200 620 L720 330 L1640 620" fill="none" stroke="currentColor" />
+                <path d="M-200 700 H1640 M40 660 L720 430 L1400 660 M280 610 L720 530 L1160 610 M480 565 L720 610 L960 565" fill="none" stroke="currentColor" opacity=".6" />
+                <path d="M-60 700 L300 330 M200 700 L420 330 M460 700 L540 330 M720 700 V330 M980 700 L900 330 M1240 700 L1020 330 M1500 700 L1140 330" fill="none" stroke="currentColor" opacity=".35" />
+            </svg>
+            <div class="sr-vignette" aria-hidden="true"></div>
+
+            <div class="container showreel-stage">
+                <div class="sr-device" aria-hidden="true">
+                    @Html.Partial("_Device", "sr")
+                </div>
+
+                <div class="sr-hud" dir="ltr" aria-hidden="true">
+                    <div class="hud-row hud-top">
+                        <span class="hud-rec"><i></i>REC</span>
+                        <span class="hud-timecode" id="sr-timecode">00:00:00:00</span>
+                        <span class="hud-info"><bdi dir="ltr">f/8 · ISO 100 · 24mm</bdi></span>
+                    </div>
+                    <div class="hud-frame">
+                        <span class="hud-cross hud-cross-a"></span>
+                        <span class="hud-cross hud-cross-b"></span>
+                    </div>
+                    <div class="hud-row hud-bottom">
+                        <span class="hud-shots">SHOTS <b id="sr-shots">00000</b></span>
+                        <span class="hud-batt"><i id="sr-batt"></i></span>
+                        <span class="hud-cam"><bdi dir="ltr">ROBOCAM-01</bdi></span>
+                    </div>
+                </div>
+
+                <div class="sr-caption">
+                    @for (var i = 0; i < stepCount; i++)
+                    {
+                        var item = steps[i];
+                        var stage = i + 1;
+                        <div class="sr-step@(stage == 1 ? " is-active" : "")" data-stage="@stage">
+                            <span class="sr-step-num">@RoboCam.Web.Models.Fa.Num(stage).Replace("٬", "").PadLeft(2, '۰')</span>
+                            <h3>@item.Title</h3>
+                            <p>@item.Body</p>
+                        </div>
+                    }
+                </div>
+
+                <div class="sr-rail" role="group" aria-label="مراحل کارکرد دستگاه">
+                    @for (var i = 0; i < stepCount; i++)
+                    {
+                        <button type="button" data-goto="@(i + 1)" aria-label="رفتن به مرحله‌ی @steps[i].Title"></button>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

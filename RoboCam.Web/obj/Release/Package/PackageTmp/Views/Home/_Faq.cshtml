@@ -1,0 +1,27 @@
+@model RoboCam.Web.Models.SiteContent
+@{
+    var faqs = Model.Items("faq").Where(f => f.IsVisible).ToList();
+}
+<section id="faq" class="section faq">
+    <div class="container faq-wrap">
+        <div class="sec-head" data-reveal>
+            <p class="kicker">@Model.S("faq_kicker")</p>
+            <h2 data-split>@Model.TitleHtml("faq_title", "faq_highlight")</h2>
+        </div>
+
+        <div class="faq-list" data-reveal>
+            @foreach (var item in faqs)
+            {
+                <details class="faq-item">
+                    <summary>
+                        @item.Title
+                        <span class="faq-icon" aria-hidden="true"></span>
+                    </summary>
+                    <div class="faq-body">
+                        <p>@item.Body</p>
+                    </div>
+                </details>
+            }
+        </div>
+    </div>
+</section>

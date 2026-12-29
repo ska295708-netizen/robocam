@@ -1,0 +1,163 @@
+@model RoboCam.Web.Models.SiteContent
+@using RoboCam.Web.Models
+<section id="gallery" class="section gallery">
+    <div class="container">
+        <div class="sec-head" data-reveal>
+            <p class="kicker">@Model.S("gallery_kicker")</p>
+            <h2 data-split>@Model.TitleHtml("gallery_title", "gallery_highlight")</h2>
+            <p class="sec-sub" data-split>@Model.S("gallery_sub")</p>
+        </div>
+    </div>
+
+    <div class="film-strip" data-reveal>
+        <div class="film-track" id="film-track" tabindex="0" role="region" aria-label="گالری پروژه‌ها؛ با کشیدن ماوس یا کلیدهای جهت‌دار حرکت کنید">
+            @foreach (var item in Model.Projects)
+            {
+                <article class="frame" data-frame>
+                    <div class="frame-img scene-@item.ImageKey">
+                        @if (!string.IsNullOrEmpty(item.ImagePath))
+                        {
+                            <img src="@Url.Content(item.ImagePath)" alt="@item.Title — @item.Location" loading="lazy" />
+                        }
+                        else if (item.ImageKey == "tower")
+                        {
+                            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="tw-sky" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0" stop-color="#22385f" /><stop offset="1" stop-color="#4a6fa5" />
+                                    </linearGradient>
+                                </defs>
+                                <rect width="400" height="300" fill="url(#tw-sky)" />
+                                <circle cx="312" cy="72" r="26" fill="#ffb648" opacity=".95" />
+                                <ellipse cx="120" cy="70" rx="46" ry="12" fill="#ffffff" opacity=".12" />
+                                <ellipse cx="220" cy="110" rx="60" ry="14" fill="#ffffff" opacity=".08" />
+                                <g fill="#101623">
+                                    <rect x="30" y="150" width="52" height="150" />
+                                    <rect x="96" y="120" width="44" height="180" />
+                                    <rect x="152" y="180" width="60" height="120" />
+                                    <rect x="240" y="140" width="40" height="160" />
+                                    <rect x="292" y="170" width="70" height="130" />
+                                </g>
+                                <g fill="#f5a623" opacity=".6">
+                                    <rect x="106" y="140" width="4" height="6" /><rect x="122" y="164" width="4" height="6" />
+                                    <rect x="250" y="160" width="4" height="6" /><rect x="310" y="190" width="4" height="6" />
+                                </g>
+                                <g stroke="#0b0f18" stroke-width="5" fill="none">
+                                    <path d="M225 180 V60 M165 74 H285 M225 60 L165 74" />
+                                </g>
+                                <g stroke="#0b0f18" stroke-width="2" fill="none">
+                                    <path d="M270 74 V130" /><circle cx="270" cy="136" r="5" fill="#0b0f18" />
+                                </g>
+                                <rect y="284" width="400" height="16" fill="#0d1220" />
+                            </svg>
+                        }
+                        else if (item.ImageKey == "bridge")
+                        {
+                            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="br-sky" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0" stop-color="#060a14" /><stop offset="1" stop-color="#12233c" />
+                                    </linearGradient>
+                                </defs>
+                                <rect width="400" height="300" fill="url(#br-sky)" />
+                                <g fill="#cfe2ff" opacity=".8">
+                                    <circle cx="60" cy="46" r="1.5" /><circle cx="120" cy="30" r="1" /><circle cx="200" cy="52" r="1.2" />
+                                    <circle cx="300" cy="34" r="1.5" /><circle cx="352" cy="70" r="1" /><circle cx="90" cy="90" r="1" />
+                                </g>
+                                <polygon points="192,26 212,26 220,232 184,232" fill="#0c1220" />
+                                <g stroke="#25344e" stroke-width="1.4">
+                                    <path d="M196 40 L80 210 M198 60 L120 210 M200 80 L160 210 M204 80 L244 210 M206 60 L286 210 M208 40 L326 210" />
+                                </g>
+                                <rect x="10" y="216" width="380" height="10" fill="#0e1524" />
+                                <path d="M10 216 H390" stroke="#f5a623" stroke-width="2" opacity=".7" />
+                                <rect y="226" width="400" height="74" fill="#0a1524" />
+                                <g stroke="#f5a623" opacity=".35">
+                                    <path d="M196 236 V292" stroke-dasharray="3 7" />
+                                    <path d="M208 236 V292" stroke-dasharray="2 9" />
+                                    <path d="M60 232 V290" stroke-dasharray="2 8" /><path d="M340 232 V290" stroke-dasharray="2 8" />
+                                </g>
+                                <path d="M10 221 H390" stroke="#ff5d5d" stroke-width="1.6" stroke-dasharray="14 10" opacity=".8" />
+                            </svg>
+                        }
+                        else if (item.ImageKey == "refinery")
+                        {
+                            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="rf-sky" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0" stop-color="#2a1a12" /><stop offset="1" stop-color="#b4531f" />
+                                    </linearGradient>
+                                </defs>
+                                <rect width="400" height="300" fill="url(#rf-sky)" />
+                                <circle cx="200" cy="212" r="44" fill="#ff9a3c" opacity=".85" />
+                                <rect y="212" width="400" height="88" fill="#140d0a" />
+                                <g fill="#0e0a08">
+                                    <rect x="40" y="96" width="22" height="120" />
+                                    <rect x="74" y="120" width="16" height="96" />
+                                    <rect x="120" y="150" width="56" height="66" rx="4" />
+                                    <rect x="210" y="110" width="20" height="106" />
+                                    <rect x="244" y="140" width="30" height="76" rx="4" />
+                                    <rect x="300" y="130" width="18" height="86" />
+                                </g>
+                                <circle cx="148" cy="142" r="18" fill="#0e0a08" />
+                                <g stroke="#0e0a08" stroke-width="4">
+                                    <path d="M62 140 H120 M230 150 H258 M98 170 H132" />
+                                </g>
+                                <path d="M310 130 V70" stroke="#0e0a08" stroke-width="5" />
+                                <path d="M310 70 c-8-10 2-20 6-28 c2 10 12 16 4 28 z" fill="#ff6b2c" opacity=".9" />
+                                <g fill="#ffb648" opacity=".8">
+                                    <circle cx="50" cy="200" r="2" /><circle cx="90" cy="206" r="2" /><circle cx="180" cy="208" r="2" />
+                                    <circle cx="252" cy="202" r="2" /><circle cx="330" cy="206" r="2" />
+                                </g>
+                            </svg>
+                        }
+                        else
+                        {
+                            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="so-sky" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0" stop-color="#1a1430" /><stop offset="1" stop-color="#e07b39" />
+                                    </linearGradient>
+                                </defs>
+                                <rect width="400" height="300" fill="url(#so-sky)" />
+                                <circle cx="200" cy="196" r="34" fill="#ffc06a" />
+                                <rect y="196" width="400" height="104" fill="#241722" />
+                                <g transform="skewX(-10)">
+                                    <g fill="#10233c" stroke="#0b1830" stroke-width="2">
+                                        <rect x="120" y="216" width="52" height="22" />
+                                        <rect x="182" y="216" width="52" height="22" />
+                                        <rect x="244" y="216" width="52" height="22" />
+                                        <rect x="306" y="216" width="52" height="22" />
+                                    </g>
+                                    <g fill="#0e1f36" stroke="#0b1830" stroke-width="2">
+                                        <rect x="96" y="244" width="60" height="26" />
+                                        <rect x="166" y="244" width="60" height="26" />
+                                        <rect x="236" y="244" width="60" height="26" />
+                                        <rect x="306" y="244" width="60" height="26" />
+                                    </g>
+                                </g>
+                                <g stroke="#7fb2ff" opacity=".5" stroke-width="1.4">
+                                    <path d="M126 220 l14 14 M188 220 l14 14 M250 220 l14 14" />
+                                </g>
+                                <g fill="#1d1330" opacity=".9">
+                                    <rect x="20" y="188" width="360" height="3" />
+                                </g>
+                            </svg>
+                        }
+                        <span class="frame-cat">@item.Category</span>
+                        <span class="frame-flash" aria-hidden="true"></span>
+                    </div>
+                    <div class="frame-meta">
+                        <h3>@item.Title</h3>
+                        <p class="frame-loc">@item.Location</p>
+                        <p class="frame-desc">@item.Summary</p>
+                        <ul class="frame-stats">
+                            <li><b>@item.Duration</b><span>مدت ثبت</span></li>
+                            <li><b>@Fa.Num(item.Frames)</b><span>فریم</span></li>
+                        </ul>
+                    </div>
+                </article>
+            }
+        </div>
+    </div>
+    <p class="film-hint container">@Model.S("gallery_hint")</p>
+</section>

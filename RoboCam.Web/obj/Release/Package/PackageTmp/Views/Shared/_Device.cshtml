@@ -1,0 +1,81 @@
+@model string
+@{
+    var p = (string)Model ?? "d";
+}
+<svg class="device-svg" viewBox="0 0 420 960" role="img" aria-label="دستگاه عکاسی مرور زمان روبکم، نصب‌شده روی دکل">
+    <defs>
+        <linearGradient id="@(p)-gMetal" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#3b4252" /><stop offset=".5" stop-color="#232833" /><stop offset="1" stop-color="#141821" />
+        </linearGradient>
+        <linearGradient id="@(p)-gDark" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#20242f" /><stop offset="1" stop-color="#0e1118" />
+        </linearGradient>
+        <linearGradient id="@(p)-gHood" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#272d3a" /><stop offset="1" stop-color="#0b0e14" />
+        </linearGradient>
+        <linearGradient id="@(p)-gPanel" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#12395f" /><stop offset="1" stop-color="#2c72b0" />
+        </linearGradient>
+        <radialGradient id="@(p)-gGlass" cx=".35" cy=".35" r=".9">
+            <stop offset="0" stop-color="#2b3d55" /><stop offset=".55" stop-color="#101b2b" /><stop offset="1" stop-color="#05070c" />
+        </radialGradient>
+    </defs>
+
+    <g class="d-mast">
+        <rect x="196" y="0" width="6" height="960" fill="#2b3140" />
+        <rect x="228" y="0" width="6" height="960" fill="#202634" />
+        <path d="M196 34 L234 96 M234 34 L196 96 M196 130 L234 192 M234 130 L196 192 M196 226 L234 288 M234 226 L196 288 M196 322 L234 384 M234 322 L196 384 M196 418 L234 480 M234 418 L196 480 M196 514 L234 576 M234 514 L196 576 M196 610 L234 672 M234 610 L196 672 M196 706 L234 768 M234 706 L196 768 M196 802 L234 864 M234 802 L196 864" stroke="#262c3a" stroke-width="3" fill="none" />
+        <path d="M196 96 L234 96 M196 192 L234 192 M196 288 L234 288 M196 384 L234 384 M196 480 L234 480 M196 576 L234 576 M196 672 L234 672 M196 768 L234 768 M196 864 L234 864" stroke="#262c3a" stroke-width="2" fill="none" />
+        <rect x="180" y="6" width="70" height="10" rx="3" fill="#39414f" />
+        <rect x="176" y="930" width="78" height="16" rx="4" fill="#202634" />
+    </g>
+
+    <g id="@(p)-rig" class="d-rig">
+        <rect x="186" y="150" width="58" height="28" rx="6" fill="url(#@(p)-gDark)" stroke="#414a5c" />
+        <circle cx="192" cy="158" r="3" fill="#57627a" /><circle cx="238" cy="158" r="3" fill="#57627a" />
+        <circle cx="192" cy="172" r="3" fill="#57627a" /><circle cx="238" cy="172" r="3" fill="#57627a" />
+        <rect x="186" y="174" width="58" height="4" fill="#ff8a1e" />
+        <rect x="209" y="178" width="12" height="42" fill="#2b3140" />
+        <rect x="180" y="218" width="70" height="26" rx="13" fill="url(#@(p)-gMetal)" stroke="#414a5c" />
+
+        <path d="M246 168 C 266 216 252 318 238 412" stroke="#232936" stroke-width="3" fill="none" opacity=".9" />
+
+        <g id="@(p)-panel" class="d-panel">
+            <line x1="196" y1="160" x2="158" y2="148" stroke="#39414f" stroke-width="4" />
+            <g transform="rotate(-8 158 148)">
+                <rect x="44" y="120" width="114" height="54" rx="6" fill="url(#@(p)-gPanel)" stroke="#414a5c" />
+                <path d="M67 120 V174 M90 120 V174 M113 120 V174 M136 120 V174 M44 138 H158 M44 156 H158" stroke="#0c2036" stroke-width="2" />
+                <polygon points="44,120 96,120 68,174 44,174" fill="#ffffff" opacity=".08" />
+            </g>
+        </g>
+
+        <g id="@(p)-head" class="d-head">
+            <rect x="190" y="246" width="50" height="50" rx="10" fill="url(#@(p)-gDark)" stroke="#414a5c" />
+            <circle class="led-rec" cx="200" cy="256" r="3" />
+            <circle class="led-pwr" cx="200" cy="266" r="3" />
+            <circle class="led-net" cx="200" cy="276" r="3" />
+            <rect x="208" y="250" width="26" height="8" rx="2" fill="#0d1f15" />
+            <rect x="210" y="252" width="9" height="2" fill="#2fe08a" opacity=".85" />
+            <rect x="210" y="255" width="14" height="2" fill="#2fe08a" opacity=".5" />
+            <line x1="231" y1="246" x2="231" y2="216" stroke="#57627a" stroke-width="2" />
+            <circle class="ant-tip" cx="231" cy="213" r="4" fill="#8892a8" />
+            <path class="ant-wave" d="M237 207 a9 9 0 0 1 7 7" fill="none" stroke="#ff8a1e" stroke-width="2" stroke-linecap="round" />
+            <path class="ant-wave ant-wave2" d="M240 201 a15 15 0 0 1 11 11" fill="none" stroke="#ff8a1e" stroke-width="2" stroke-linecap="round" />
+
+            <g id="@(p)-cam" class="d-cam">
+                <rect x="174" y="284" width="62" height="44" rx="8" fill="#171c26" stroke="#39404f" />
+                <rect x="196" y="276" width="30" height="10" rx="3" fill="#171c26" stroke="#39404f" />
+                <rect x="176" y="288" width="9" height="28" rx="4" fill="#12151d" />
+                <rect x="232" y="292" width="42" height="28" rx="7" fill="#0e1118" stroke="#333b49" />
+                <rect x="240" y="294" width="4" height="24" fill="#1d2330" />
+                <rect x="250" y="294" width="4" height="24" fill="#1d2330" />
+                <ellipse id="@(p)-lens" cx="272" cy="306" rx="7" ry="14" fill="url(#@(p)-gGlass)" stroke="#4a5568" />
+                <ellipse cx="272" cy="306" rx="3" ry="6.5" fill="#04060a" />
+                <path d="M268 300 a5 9 0 0 1 3 -4" stroke="#5f7793" stroke-width="1.6" fill="none" opacity=".8" />
+                <path d="M278 290 L342 278 L342 334 L278 322 Z" fill="url(#@(p)-gHood)" stroke="#414a5c" />
+                <ellipse cx="342" cy="306" rx="6" ry="28" fill="#05070b" />
+                <ellipse id="@(p)-flash" class="svg-flash" cx="342" cy="306" rx="6" ry="28" fill="#ffffff" opacity="0" />
+            </g>
+        </g>
+    </g>
+</svg>

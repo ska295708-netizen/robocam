@@ -1,0 +1,84 @@
+@model RoboCam.Web.Models.SiteContent
+<section id="home" class="hero">
+    <div class="hero-bg" aria-hidden="true">
+        <div class="hero-sky"></div>
+        <div class="hero-stars"></div>
+        <svg class="hero-skyline" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice">
+            <g fill="#c7d1e2">
+                <rect x="40" y="210" width="120" height="110" />
+                <rect x="180" y="160" width="90" height="160" />
+                <rect x="290" y="240" width="150" height="80" />
+                <rect x="470" y="120" width="80" height="200" />
+                <rect x="570" y="190" width="110" height="130" />
+                <rect x="700" y="150" width="70" height="170" />
+                <rect x="820" y="230" width="130" height="90" />
+                <rect x="1000" y="200" width="90" height="120" />
+                <rect x="1120" y="170" width="120" height="150" />
+                <rect x="1280" y="240" width="120" height="80" />
+            </g>
+            <g fill="#f5a623" opacity=".55">
+                <rect x="196" y="184" width="5" height="7" /><rect x="222" y="206" width="5" height="7" />
+                <rect x="494" y="146" width="5" height="7" /><rect x="516" y="176" width="5" height="7" />
+                <rect x="606" y="214" width="5" height="7" /><rect x="724" y="174" width="5" height="7" />
+                <rect x="1160" y="196" width="5" height="7" /><rect x="1196" y="224" width="5" height="7" />
+                <rect x="1320" y="262" width="5" height="7" />
+            </g>
+            <g stroke="#b0bbcf" stroke-width="6" fill="none">
+                <path d="M510 120 V40 M440 52 H620 M510 40 L440 52" />
+            </g>
+            <g stroke="#b0bbcf" stroke-width="5" fill="none">
+                <path d="M1160 170 V70 M1090 82 H1260" />
+            </g>
+            <g stroke="#b0bbcf" stroke-width="2" fill="none">
+                <path d="M590 52 V118" /><circle cx="590" cy="124" r="6" fill="#b0bbcf" />
+                <path d="M1240 82 V138" /><circle cx="1240" cy="144" r="5" fill="#b0bbcf" />
+            </g>
+            <rect x="0" y="308" width="1440" height="12" fill="#bcc6d8" />
+        </svg>
+        <div class="hero-glow"></div>
+    </div>
+
+    <div class="container hero-inner">
+        <div class="hero-copy">
+            <p class="kicker" data-reveal>@Model.S("hero_kicker")</p>
+            <h1 data-reveal data-split>@Model.TitleHtml("hero_title", "hero_highlight")</h1>
+            <p class="lead" data-reveal data-split>@Model.S("hero_lead")</p>
+            <div class="hero-actions" data-reveal>
+                <a class="btn" href="#contact">@Model.S("hero_cta1")</a>
+                <a class="btn-ghost" href="#how">
+                    @Model.S("hero_cta2")
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m0 0l-6-6m6 6l6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </a>
+            </div>
+            <ul class="hero-chips" data-reveal>
+                @foreach (var chipKey in new[] { "hero_chip1", "hero_chip2", "hero_chip3" })
+                {
+                    <li>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                        @Model.S(chipKey)
+                    </li>
+                }
+            </ul>
+        </div>
+
+        <div class="hero-device" data-depth="1.4">
+            @Html.Partial("_Device", "hero")
+            <span class="float-chip fc-1">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 7v5l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+                یک فریم هر ۱۰ ثانیه
+            </span>
+            <span class="float-chip fc-2">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M6 18V9l6-4 6 4v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                پنل خورشیدی و باتری
+            </span>
+            <span class="float-chip fc-3">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 0 1 14 0M8 12a4 4 0 0 1 8 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><circle cx="12" cy="14" r="2" fill="currentColor" /></svg>
+                ارسال آنی به فضای ابری
+            </span>
+        </div>
+    </div>
+
+    <a class="scroll-cue" href="#about" aria-label="برای دیدن ادامه‌ی صفحه اسکرول کنید">
+        <span class="scroll-cue-track"><span class="scroll-cue-dot"></span></span>
+    </a>
+</section>

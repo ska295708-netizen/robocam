@@ -1,0 +1,113 @@
+@model RoboCam.Web.Models.SiteContent
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>@ViewBag.Title</title>
+    <meta name="description" content="@(ViewBag.Description)" />
+    <link rel="icon" type="image/svg+xml" href="@Url.Content("~/Content/img/favicon.svg")" />
+    <link rel="stylesheet" href="@Url.Content("~/Content/site.css?v=6")" />
+    <script type="application/ld+json">
+{
+  "@@context": "https://schema.org",
+  "@@type": "Organization",
+  "name": "@Model.S("brand_name") | @Model.S("brand_latin")",
+  "url": "https://@Model.S("footer_domain")",
+  "description": "@Model.S("seo_description")",
+  "areaServed": "IR",
+  "contactPoint": { "@@type": "ContactPoint", "telephone": "@Model.S("contact_phone2")", "contactType": "sales", "areaServed": "IR", "availableLanguage": ["fa"] }
+}
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+
+    <div class="preloader" id="preloader" aria-hidden="true">
+        <svg class="preloader-aperture" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="17" fill="none" stroke="currentColor" stroke-width="3" />
+            <path d="M32 15 L44 27 M45 37 L29 45 M19 40 L25 22" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+        </svg>
+        <div class="preloader-bar"><span></span></div>
+    </div>
+
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <div class="cursor" id="cursor" aria-hidden="true"></div>
+    <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+    <div class="bg-noise" aria-hidden="true"></div>
+
+    <header class="site-header" id="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="#home" aria-label="بازگشت به آغاز صفحه">
+                <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+                    <circle cx="32" cy="32" r="17" fill="none" stroke="currentColor" stroke-width="4" />
+                    <path d="M32 15 L44 27 M45 37 L29 45 M19 40 L25 22" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+                </svg>
+                <span class="brand-name">@Model.S("brand_name")<span class="brand-latin">@Model.S("brand_latin")</span></span>
+            </a>
+            <nav class="main-nav" id="main-nav" aria-label="فهرست اصلی">
+                <a href="#about">دستگاه</a>
+                <a href="#how">چطور کار می‌کند</a>
+                <a href="#features">امکانات</a>
+                <a href="#gallery">نمونه‌کارها</a>
+                <a href="#specs">مشخصات</a>
+                <a href="#faq">سوالات</a>
+                <a href="#contact">تماس</a>
+            </nav>
+            <div class="header-actions">
+                <a class="btn btn-sm" href="#contact">@Model.S("nav_cta")</a>
+                <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="باز و بسته کردن فهرست">
+                    <span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a class="brand" href="#home" aria-label="بازگشت به آغاز صفحه">
+                    <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+                        <circle cx="32" cy="32" r="17" fill="none" stroke="currentColor" stroke-width="4" />
+                        <path d="M32 15 L44 27 M45 37 L29 45 M19 40 L25 22" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+                    </svg>
+                    <span class="brand-name">@Model.S("brand_name")<span class="brand-latin">@Model.S("brand_latin")</span></span>
+                </a>
+                <p>@Model.S("footer_about")</p>
+            </div>
+            <nav class="footer-col" aria-label="پیوندهای سریع">
+                <h3>پیوندهای سریع</h3>
+                <a href="#about">معرفی دستگاه</a>
+                <a href="#how">چطور کار می‌کند</a>
+                <a href="#gallery">نمونه‌کارها</a>
+                <a href="#specs">مشخصات فنی</a>
+            </nav>
+            <div class="footer-col">
+                <h3>تماس</h3>
+                <p class="footer-line"><bdi dir="ltr">@Model.S("contact_phone1")</bdi></p>
+                <p class="footer-line"><bdi dir="ltr">@Model.S("contact_phone2")</bdi></p>
+                <p class="footer-line"><bdi dir="ltr">@Model.S("contact_email")</bdi></p>
+                <p class="footer-line">@Model.S("contact_address")</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <span>© <span id="year">۱۴۰۵</span> @Model.S("footer_copy")</span>
+                <span class="footer-domain"><bdi dir="ltr">@Model.S("footer_domain")</bdi></span>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-top" id="back-top" type="button" aria-label="بازگشت به بالای صفحه">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m0 0l-6 6m6-6l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </button>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="@Url.Content("~/Scripts/app.js?v=6")" defer></script>
+</body>
+</html>

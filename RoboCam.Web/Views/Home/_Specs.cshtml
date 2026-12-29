@@ -1,0 +1,35 @@
+@using System.Linq
+@model RoboCam.Web.Models.SiteContent
+@{
+    var specs = Model.Items("spec").Where(s => s.IsVisible).ToList();
+    var groupOrder = new List<string>();
+    foreach (var s in specs)
+    {
+        if (!groupOrder.Contains(s.IconKey)) { groupOrder.Add(s.IconKey); }
+    }
+}
+<section id="specs" class="section specs">
+    <div class="container">
+        <div class="sec-head" data-reveal>
+            <p class="kicker">@Model.S("specs_kicker")</p>
+            <h2 data-split>@Model.TitleHtml("specs_title", "specs_highlight")</h2>
+            <p class="sec-sub" data-split>@Model.S("specs_sub")</p>
+        </div>
+
+        <div class="spec-grid">
+            @for (var g = 0; g < groupOrder.Count; g++)
+            {
+                var group = groupOrder[g];
+                <article class="spec-card" data-reveal>
+                    <h3>@group</h3>
+                    <dl>
+                        @foreach (var row in specs.Where(x => x.IconKey == group))
+                        {
+                            <div class="spec-row"><dt>@row.Title</dt><dd>@row.Body</dd></div>
+                        }
+                    </dl>
+                </article>
+            }
+        </div>
+    </div>
+</section>

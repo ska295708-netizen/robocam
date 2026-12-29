@@ -1,0 +1,39 @@
+@{
+    Layout = null;
+    ViewBag.Title = "ورود";
+}
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>ورود به پنل مدیریت — روبکم</title>
+    <link rel="icon" type="image/svg+xml" href="@Url.Content("~/Content/img/favicon.svg")" />
+    <link rel="stylesheet" href="@Url.Content("~/Content/site.css?v=6")" />
+</head>
+<body class="admin-body admin-login-body">
+    <main class="admin-login-card">
+        <div class="brand admin-brand">
+            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+                <circle cx="32" cy="32" r="17" fill="none" stroke="currentColor" stroke-width="4" />
+                <path d="M32 15 L44 27 M45 37 L29 45 M19 40 L25 22" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+            </svg>
+            <span class="brand-name">پنل مدیریت روبکم</span>
+        </div>
+
+        @using (Html.BeginForm("Login", "Admin", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            @Html.Hidden("returnUrl", (string)ViewBag.ReturnUrl)
+            <div class="field">
+                <label for="password">رمز عبور</label>
+                <input type="password" id="password" name="password" required autocomplete="current-password" autofocus />
+            </div>
+            @Html.ValidationSummary(true, "", new { @class = "field-error admin-error" })
+            <button class="btn btn-block" type="submit">ورود</button>
+        }
+        <p class="form-note">رمز پیش‌فرض در فایل Web.config (کلید AdminPassword) قابل تغییر است.</p>
+    </main>
+</body>
+</html>
